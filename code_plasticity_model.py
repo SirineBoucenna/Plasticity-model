@@ -433,8 +433,55 @@ plt.title('Vector field with slow Y after a big precipitation shift' ,fontsize=1
 plt.xlim(10,119.8)
 plt.ylim(0,55)
 
+############################################## temporal plots ############################################
+########## X, Y trajectories 
 
-##############################################3
+fig =plt.figure(figsize=(12, 6)) 
+tf2= 100
+t_eval2 = np.linspace(0, tf2, tf2)
+plt.plot(t_eval2, np.repeat(opt2[20], tf2), c='b', label='X(t)')
+plt.plot(t_eval2, np.repeat(Y2[20], tf2), c='r', label='Y(t)')
+plt.plot(t_eval+np.repeat(tf2,tf), solution.y[0], c='b')
+plt.plot(t_eval+np.repeat(tf2,tf), solution.y[1], c='r')
+plt.xlabel('time')
+plt.plot(np.repeat(tf2,tf2), np.linspace(min(solution.y[1]),max(solution.y[0]),tf2), c='grey', linestyle='--', label='Climate Shift')
+plt.legend()
+
+
+##########  Dormancy 
+
+fig =plt.figure(figsize=(12, 6)) 
+if len( np.where(temp(S)>=Y2[20])[0]) >0 :
+    old_S = S[np.where(temp(S)>=Y2[20])[0][0]]
+else: 
+    old_S=S[len(S)-1]
+old_S= np.repeat(old_S, tf2)
+new_S = np.zeros(tf) 
+for i in range(tf) :
+    if len( np.where(temp2(S)>=solution.y[1][i])[0]) >0 :
+        new_S[i] = S[np.where(temp2(S)>=solution.y[1][i])[0][0]]
+    else: 
+        new_S[i]= S[len(S)-1]
+    
+plt.plot(t_eval2, old_S, c='orange', label='Beginning of dormancy')
+plt.plot(t_eval+np.repeat(tf2,tf), new_S, c='orange')
+plt.plot(np.repeat(tf2,tf2), np.linspace(min(new_S),max(old_S),tf2), c='grey', linestyle='--', label='Climate Shift')
+plt.legend()
+
+
+################ death rate 
+fig =plt.figure(figsize=(12, 6)) 
+old_d = a(opt2[20], Y2[20])
+old_d = np.repeat(old_d, tf2)
+new_d = np.zeros(tf)
+for i in range(tf) : 
+    new_d[i] = a2(solution.y[0][i], solution.y[1][i])
+
+plt.plot(t_eval2, old_d , c='black', label= 'Death rate')
+plt.plot(t_eval+np.repeat(tf2,tf), new_d, c='black')
+plt.plot(np.repeat(tf2,tf2), np.linspace(0,max(new_d),tf2), c='grey', linestyle='--', label='Climate Shift')
+plt.legend()
+
 
 
 
